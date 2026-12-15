@@ -8,7 +8,14 @@ export async function connect(
   interrupt: () => void,
   fail: (s: string) => void,
 ) {
-  const client = new GoogleGenAI({ apiKey: key });
+  let output = "";
+  const client = new GoogleGenAI({
+    apiKey: key,
+    httpOptions: {
+      apiVersion: "v1beta",
+      baseUrl: "https://generativelanguage.googleapis.com",
+    },
+  });
   const session = await client.live.connect({
     model: "gemini-3.8-live",
     config: {
@@ -50,6 +57,7 @@ export async function connect(
         if (!live()) return;
         const c = m.serverContent;
         if (c?.interrupted || m.toolCallCancellation) {
+          output = "";
           interrupt();
           emit("silence");
           emit("status", "Listening");
@@ -57,11 +65,17 @@ export async function connect(
         }
         if (c?.inputTranscription?.text)
           emit("message", c.inputTranscription.text);
-        if (c?.outputTranscription?.text)
-          emit("message", c.outputTranscription.text);
+        if (c?.outputTranscription?.text) {
+          output = (output + c.outputTranscription.text).slice(-300);
+          emit("message", output);
+          emit("status", "Speaking");
+        }
         for (const p of c?.modelTurn?.parts || [])
           if (p.inlineData?.data) emit("audio", p.inlineData.data);
-        if (c?.turnComplete) emit("status", "Listening");
+        if (c?.turnComplete) {
+          output = "";
+          emit("status", "Listening");
+        }
         for (const f of m.toolCall?.functionCalls || []) {
           try {
             const result = await run(f.args as Action).catch(() => ({
