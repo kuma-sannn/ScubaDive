@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@source "./ui.tsx";
+body{font:15px "Segoe UI",sans-serif;color:#f2fbff;user-select:none}
+main{margin:7px;padding:16px 20px;border-radius:28px;border:1px solid #638ca177;background:radial-gradient(ellipse at 50% 25%,#134051ee,#081724fa 68%);height:402px;display:flex;flex-direction:column;gap:12px}
+header{app-region:drag;letter-spacing:.3px}
+button,input{app-region:no-drag;border-radius:13px;padding:10px 13px}
+button{cursor:pointer;font-weight:600}
+button:hover{background:#ffffff19}
+button:disabled{opacity:.4}
+input{background:#05111ec9;border:1px solid #37505e;width:100%;outline-color:#62eedb}
+strong{font-size:18px}
+span{color:#75eedb;font-size:26px;vertical-align:middle}
+section{flex:1;min-height:0;text-align:center}
+section input{margin:14px auto}
+.wave{height:69px;display:flex;align-items:center;gap:3px;justify-content:center}
+i{width:3px;border-radius:8px;background:#70f4dd;box-shadow:0 0 12px #44ffe755}
+.live i{animation:pulse .75s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scaleY(.24)}}
+h2{font-size:22px;font-weight:600;margin:6px}
+p{color:#c1d6de;line-height:1.45;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text}
+.primary,.primary:hover{background:#77f2dc;color:#052027;font-weight:bold}
+footer{border-top:1px solid #ffffff19;padding-top:7px;font-size:14px}
+small{color:#9eb4c2;margin-left:5px}
