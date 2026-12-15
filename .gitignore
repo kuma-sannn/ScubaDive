@@ -1,0 +1,9 @@
+node_modules/
+production/
+dist/
+release/
+.env*
+*.db*
+*.log
+*.pem
+*.key
