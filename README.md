@@ -2,25 +2,29 @@
 
 **Your computer, controlled by your voice.** A Windows x64 assistant inspired by [Skydive](https://openai.com/index/meet-skydive/), built independently with React, Electron and TypeScript.
 
-> Developer preview. Local typed commands have been tested. Live Gemini audio, interruption timing and cloud tool calling still require validation. The installer is unsigned.
+> [Download the Windows x64 preview](https://github.com/kuma-sannn/ScubaDive/releases/tag/v0.1.0). The installer is unsigned. The installed app was tested with synthetic speech through Gemini Live. Start with a blank sample document.
 
 ![Typed command transferring the active test URL to a Notepad document](assets/demo.gif)
 
 ## Try it
 
-Install Node.js 24 on Windows x64. Have Chrome or Edge installed in its standard Program Files location. Run the following from the repository root.
+For source builds, install Node.js 24 on Windows x64. Have Chrome or Edge installed in its standard Program Files location. Run the following from the repository root.
 
 ```powershell
 npm ci
 npm start
 ```
 
-To build the per-user installer, run `npm run package` and open the setup executable in `release`. Check the publisher and source before installing. Use the floating window's gear to manage a Gemini key. **No key is needed for the commands below.**
+To build the per-user installer, run `npm run package` and open the setup executable in `release`. Check the publisher and source before installing. After installation, use the floating window's gear to manage a Gemini key. **No key is needed for the commands below.**
 
 1. Type `https://example.com`. Check the address and allow the browser to open.
 2. Type `open notepad` and prepare an empty, disposable note. Notepad can restore existing documents.
 3. Type `send link to notepad`. Inspect the window title, then check the proposed text. Approve only when both match. Keep the target window still during input.
 4. Try `read`, `inspect` or `open calculator`. Press **Ctrl+Alt+X** to stop. Use **Alt+Space** for voice if the shortcut is available on your PC.
+
+## Talk to it
+
+After configuring an unbilled project, choose **Start voice** and wait for **Listening**. Try “Open Calculator, then tell me a story about the ocean.” Interrupt with “Stop. Just say okay.” Stop the session with the footer button or Ctrl+Alt+X. If the microphone is unavailable, check Windows microphone permissions for desktop apps.
 
 ## Local and cloud features
 
@@ -56,3 +60,4 @@ Microphone audio goes to Google during voice sessions. The model can receive pag
 Run `npm test`, `npx tsc`, then `npm run build` and `node tests/faults.cjs` to check local behavior. See [validation](docs/validation.md) and [contributing](CONTRIBUTING.md).
 
 MIT licensed. [Third-party notices](docs/NOTICES.txt) and [Apache 2.0](docs/Apache-2.0.txt). Inspiration includes [Eric Tech's Jarvis](https://github.com/EricTechPro/jarvis). ScubaDive is independent of OpenAI, Google and Vercel.
+
